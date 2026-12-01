@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Expense Tracker: record income and expenses, see your balance and spending by category. Works offline.">
+  <title>Expense Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Expense Tracker</h1>
+      <p>Your money, recorded in seconds. Data stays in this browser.</p>
+    </header>
+
+    <section class="summary" aria-label="Summary">
+      <div class="card income"><span class="label">Total income</span><strong id="totalIncome">₹0.00</strong></div>
+      <div class="card expense"><span class="label">Total expenses</span><strong id="totalExpense">₹0.00</strong></div>
+      <div class="card balance"><span class="label">Balance</span><strong id="balance">₹0.00</strong></div>
+    </section>
+
+    <section class="panel" aria-labelledby="formTitle">
+      <h2 id="formTitle">Add an entry</h2>
+      <div class="form">
+        <label>Title
+          <input type="text" id="title" maxlength="60" placeholder="e.g. Canteen lunch">
+        </label>
+        <label>Amount (₹)
+          <input type="number" id="amount" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00">
+        </label>
+        <label>Type
+          <select id="type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+        <label>Category
+          <select id="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Education</option>
+            <option>Entertainment</option>
+            <option>Salary / Pocket money</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <button type="button" id="addBtn">Add entry</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="catTitle">
+      <h2 id="catTitle">Spending by category</h2>
+      <div id="bars"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="listTitle">
+      <div class="list-head">
+        <h2 id="listTitle">Entries</h2>
+        <label class="filter">Show
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expenses</option>
+          </select>
+        </label>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <footer>Expense Tracker · BCA Minor Project · HTML, CSS, JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
